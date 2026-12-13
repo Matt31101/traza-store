@@ -65,7 +65,7 @@ const AXES: Record<NonNullable<BlurTextProps['direction']>, ['x' | 'y', number]>
 const EASE_OUT: Easing = [0.33, 1, 0.68, 1];
 const EASE_IN_OUT: Easing = [0.65, 0, 0.35, 1];
 const EASE_IN: Easing = [0.55, 0, 0.9, 0.45];
-const CSS_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const CSS_EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
 const MOVE_KEYS = ['x', 'y', 'scale', 'rotateX', 'rotateY', 'skewX'];
 const INSTANT: Transition = { duration: 0 };
 
