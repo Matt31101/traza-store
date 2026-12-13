@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/tienda", priority: 0.9, changeFrequency: "daily" },
     { path: "/colecciones", priority: 0.7, changeFrequency: "weekly" },
     { path: "/locales", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/seguimiento", priority: 0.6, changeFrequency: "monthly" },
     { path: "/nosotros", priority: 0.5, changeFrequency: "monthly" },
     { path: "/ayuda", priority: 0.5, changeFrequency: "monthly" },
     { path: "/envios", priority: 0.5, changeFrequency: "monthly" },

@@ -14,6 +14,7 @@ export default function OrderPage() {
       fallback={
         <div className="container-x py-20">
           <div className="h-8 w-56 animate-pulse bg-paper-deep" />
+          <h1 className="sr-only">Nos falta el número.</h1>
         </div>
       }
     >

@@ -412,6 +412,7 @@ const BlurText = ({
   };
 
   const Tag = as as 'p';
+  const isHeading = as === 'h1' || as === 'h2' || as === 'h3';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -419,10 +420,11 @@ const BlurText = ({
         ref={ref}
         className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
         style={{ color }}
+        aria-label={isHeading ? text : undefined}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
-        <span className="sr-only select-none">{text}</span>
+        {!isHeading && <span className="sr-only select-none">{text}</span>}
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}
