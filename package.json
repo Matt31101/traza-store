@@ -7,6 +7,8 @@
     "build": "next build",
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
+    "preview:pages": "node scripts/preview-pages.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs",
     "lint": "eslint",
     "seed:generate": "node scripts/generate-seed.mjs",
     "test:smoke": "node scripts/smoke.mjs",

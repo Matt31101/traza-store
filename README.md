@@ -145,8 +145,8 @@ Todo se controla desde `src/app/globals.css` y `src/lib/config.ts`.
 - **Paleta:** carbón `#0A0C0B`, superficie `#121814`, marfil `#F1EEE7`, piedra `#9CA096`, salvia `#A9C7B4`, salvia clara `#C6DDCB`, latón `#C9A86A` y salvia profunda `#3E6B54` para acentos sobre marfil.
 - **Tipografía:** Fraunces (display serif variable, óptica 9–144) e Inter Tight (texto), servidas localmente desde `public/fonts` con `next/font/local`.
 - **Layout:** editorial oscuro, tarjetas redondeadas (12–28 px), bordes finos `rgba(241,238,231,.12)`, secciones numeradas y mucho aire.
-- **Efectos:** grano sutil, superficies glass con `backdrop-filter`, revelado `rise` al hacer scroll, hover con elevación y zoom lento de imagen, marquesina de beneficios. Todo respeta `prefers-reduced-motion`.
-- **Fotografía:** home con hero full-bleed, lookbook de tres modelos, split editorial y bloque adolescentes; ficha de producto con galería; colecciones con portada. Las fotos de personas son de demostración (ver créditos).
+- **Efectos:** grano sutil, superficies glass con `backdrop-filter`, revelado `rise` al hacer scroll, hover con elevación y zoom lento de imagen, marquesina de beneficios y barra fina de progreso de lectura. Todo respeta `prefers-reduced-motion`.
+- **Fotografía:** grado común (`saturate(.9) contrast(1.05) brightness(.96)`), recortes 4:5 en producto y categorías, 3:4 en editorial y encuadres con `object-position` por foto. Las fotos de personas son de demostración (ver créditos).
 - **Componentes:** `.btn` (primary, secondary, light, dark), `.field`, `.eyebrow`, `.display-hero/xl/lg/sm`, `.surface`, `.glass`, `.img-zoom`, `.reveal`, `.animate-rise`.
 - **Mobile-first:** diseñado a 390 px; breakpoints en 640, 768, 1024 y 1280.
 
@@ -160,8 +160,12 @@ Los componentes animados se descargaron del registro público de [React Bits](ht
 - **SpotlightCard:** foco de luz salvia que sigue al puntero sobre las tarjetas de categoría.
 - **Magnet:** el botón circular de la cápsula se acerca al cursor.
 - **StarBorder:** borde con estela de estrellas en el CTA principal del hero.
+- **Aurora:** luz ambiental WebGL detrás del hero, del panel “La forma TRAZA” y del bloque de asesoramiento; en mobile o con movimiento reducido se reemplaza por un degradado CSS equivalente.
+- **DotGrid:** grilla de puntos interactiva en la sección de locales, solo en desktop y montada al acercarse al viewport.
+- **GlareHover:** reflejo de latón que cruza las tarjetas de categoría al pasar el puntero.
+- **ScrollExpand:** bloque editorial de la línea adolescentes que se expande a pantalla completa con el scroll; en mobile se muestra como foto fija para no sumar un viewport extra.
 
-Requieren `motion` (`npm install` ya lo resuelve). Todos respetan `prefers-reduced-motion` y están limitados a interacciones de puntero o a la primera entrada en viewport para no comprometer el rendimiento móvil.
+Los efectos WebGL se cargan en chunks aparte con `next/dynamic` y se montan recién cuando el bloque entra en pantalla (o nunca en mobile). Eso mantiene el JS inicial liviano: la home queda en ~181 kB de First Load JS. Requieren `motion` (`npm install` ya lo resuelve). Todos respetan `prefers-reduced-motion` y están limitados a interacciones de puntero o a la primera entrada en viewport para no comprometer el rendimiento móvil.
 
 Para cambiar la marca alcanza con editar `site` y `commerce` en `src/lib/config.ts` (nombre, URL, WhatsApp, email, alias/CBU, envío gratis, descuento por transferencia).
 

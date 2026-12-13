@@ -14,14 +14,14 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   return (
     <article className="group flex h-full flex-col">
       <Link href={`/producto/${product.slug}`} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-paper-deep">
+        <div className="product-sheen relative aspect-[4/5] overflow-hidden rounded-[18px] bg-paper-deep">
           <Image
             src={product.images[0].src}
             alt={product.images[0].alt}
             fill
             priority={priority}
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-            className="object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.045]"
+            className="photo-grade object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.045]"
           />
           {product.images[1] && (
             <Image
@@ -29,7 +29,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               alt=""
               fill
               sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-              className="object-cover opacity-0 transition duration-700 group-hover:opacity-100"
+              className="photo-grade object-cover opacity-0 transition duration-700 group-hover:opacity-100"
             />
           )}
           <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">

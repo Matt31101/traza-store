@@ -4,6 +4,7 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { CartDrawer } from "@/components/site/cart-drawer";
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
+import { ScrollProgress } from "@/components/site/fx";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
@@ -18,6 +19,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
       </a>
       <AnnouncementBar />
       <Header />
+      <ScrollProgress />
       <main id="contenido">{children}</main>
       <Footer />
       <CartDrawer />

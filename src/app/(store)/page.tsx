@@ -11,6 +11,8 @@ import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
 import Magnet from "@/components/react-bits/Magnet/Magnet";
 import StarBorder from "@/components/react-bits/StarBorder/StarBorder";
 import CountUp from "@/components/react-bits/CountUp/CountUp";
+import GlareHover from "@/components/react-bits/GlareHover/GlareHover";
+import { AuroraBackdrop, CampaignExpand, DotGridBackdrop } from "@/components/site/fx";
 import { categories } from "@/lib/data/categories";
 import { getBestSellers, getNewProducts } from "@/lib/data/products";
 import { reviews, reviewSummary } from "@/lib/data/reviews";
@@ -71,8 +73,9 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[58%_center]"
+            className="photo-grade animate-hero-drift object-cover object-[58%_center]"
           />
+          <AuroraBackdrop className="opacity-60 mix-blend-screen" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-night/10" />
           <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-transparent to-transparent" />
 
@@ -148,6 +151,10 @@ export default function HomePage() {
                   trigger="view"
                 />
               </div>
+              <span className="scroll-cue hidden pb-1 md:inline-flex" aria-hidden="true">
+                Deslizá
+                <span className="scroll-cue__line" />
+              </span>
               <Magnet padding={90} magnetStrength={3.5} wrapperClassName="shrink-0">
                 <Link
                   href="/coleccion/nuevo-ingreso"
@@ -202,39 +209,57 @@ export default function HomePage() {
 
         <div className="mt-8 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-5">
           {featuredCategories.map((category, index) => (
-            <Reveal key={category.slug} delay={index * 60}>
-              <SpotlightCard
-                className="rounded-[22px]"
-                style={{ padding: 0 }}
-                spotlightColor="rgba(169, 199, 180, 0.38)"
-                spotlightSize={340}
-                softness={0.7}
+            <Reveal
+              key={category.slug}
+              delay={index * 60}
+              className={index % 3 === 1 ? "md:mt-12" : undefined}
+            >
+              <GlareHover
+                width="100%"
+                borderRadius="22px"
+                glareColor="#c9a86a"
+                glareOpacity={0.3}
+                glareAngle={-38}
+                glareSize={34}
+                variant="streak"
+                rimGlint={false}
+                mode="hover"
+                intro
+                style={{ display: "block" }}
               >
-                <Link href={`/categoria/${category.slug}`} className="group relative block overflow-hidden rounded-[22px] bg-paper-deep">
-                  <div className="relative aspect-[4/5]">
-                    <Image
-                      src={category.image}
-                      alt={category.name}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 50vw"
-                      className="object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent" />
-                    <span className="absolute left-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-ink/30 bg-night/25 text-[10px] tracking-[0.1em] text-ink/85 backdrop-blur-md transition duration-500 group-hover:border-brass/60 group-hover:text-brass">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-ink md:p-5">
-                      <div>
-                        <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-ink/60">{category.sizesLabel}</p>
-                        <p className="mt-1 font-display text-xl leading-none md:text-2xl">{category.name}</p>
-                      </div>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/40 transition duration-300 group-hover:bg-ink group-hover:text-paper">
-                        <ArrowUpRightIcon className="h-4 w-4" />
+                <SpotlightCard
+                  className="w-full rounded-[22px]"
+                  style={{ padding: 0 }}
+                  spotlightColor="rgba(169, 199, 180, 0.38)"
+                  spotlightSize={340}
+                  softness={0.7}
+                >
+                  <Link href={`/categoria/${category.slug}`} className="group relative block overflow-hidden rounded-[22px] bg-paper-deep">
+                    <div className="relative aspect-[4/5]">
+                      <Image
+                        src={category.image}
+                        alt={category.name}
+                        fill
+                        sizes="(min-width: 768px) 33vw, 50vw"
+                        className="photo-grade object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-transparent" />
+                      <span className="absolute left-4 top-4 grid h-8 w-8 place-items-center rounded-full border border-ink/30 bg-night/25 text-[10px] tracking-[0.1em] text-ink/85 backdrop-blur-md transition duration-500 group-hover:border-brass/60 group-hover:text-brass">
+                        {String(index + 1).padStart(2, "0")}
                       </span>
+                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-ink md:p-5">
+                        <div>
+                          <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-ink/60">{category.sizesLabel}</p>
+                          <p className="mt-1 font-display text-xl leading-none md:text-2xl">{category.name}</p>
+                        </div>
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/40 transition duration-300 group-hover:bg-ink group-hover:text-paper">
+                          <ArrowUpRightIcon className="h-4 w-4" />
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </SpotlightCard>
+                  </Link>
+                </SpotlightCard>
+              </GlareHover>
             </Reveal>
           ))}
         </div>
@@ -299,7 +324,7 @@ export default function HomePage() {
                     alt={model.alt}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                    className="photo-grade object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-night/10" />
                   <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ink">
@@ -327,42 +352,45 @@ export default function HomePage() {
               alt="Modelo con campera de cuero y anteojos en la calle"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-[50%_30%]"
+              className="photo-grade object-cover object-[50%_30%]"
             />
             <div className="absolute left-5 top-5 rounded-full bg-night/35 px-3 py-2 text-[9px] uppercase tracking-[0.16em] text-ink/85 backdrop-blur-md">
               Lookbook 06
             </div>
           </div>
-          <div className="flex flex-col justify-between bg-ink p-8 text-paper md:p-12 lg:p-16">
-            <p className="eyebrow text-paper/75">
-              <ShinyText text="La forma TRAZA" color="#F1EEE7" shineColor="#C9A86A" speed={6} shineWidth={34} trigger="view" />
-            </p>
-            <div className="my-10 md:my-14">
-              <h2 className="display-xl">
-                No hacemos
-                <br />
-                básicos.
-                <br />
-                Hacemos
-                <br />
-                <span className="italic text-moss">uniformes.</span>
-              </h2>
-              <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/75">
-                Prendas pensadas para usarse todos los días, lavarse mil veces y seguir teniendo la misma caída. Sin temporadas de usar y tirar.
+          <div className="relative isolate flex flex-col overflow-hidden bg-ink p-8 text-paper md:p-12 lg:p-16">
+            <AuroraBackdrop variant="brass" className="opacity-55" />
+            <div className="relative z-10 flex h-full flex-col justify-between">
+              <p className="eyebrow text-paper/75">
+                <ShinyText text="La forma TRAZA" color="#F1EEE7" shineColor="#C9A86A" speed={6} shineWidth={34} trigger="view" />
               </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <Link href="/nosotros" className="btn btn-secondary border-paper/30 text-paper hover:bg-paper hover:text-ink">
-                Conocé TRAZA
-              </Link>
-              <a
-                href={whatsappLink("Hola TRAZA, quiero asesoramiento de talle.")}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[11px] font-medium uppercase tracking-[0.14em] text-paper/75 underline underline-offset-4 transition hover:text-paper"
-              >
-                Te asesoramos por WhatsApp
-              </a>
+              <div className="my-10 md:my-14">
+                <h2 className="display-xl">
+                  No hacemos
+                  <br />
+                  básicos.
+                  <br />
+                  Hacemos
+                  <br />
+                  <span className="italic text-moss">uniformes.</span>
+                </h2>
+                <p className="mt-6 max-w-sm text-sm leading-relaxed text-paper/75">
+                  Prendas pensadas para usarse todos los días, lavarse mil veces y seguir teniendo la misma caída. Sin temporadas de usar y tirar.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/nosotros" className="btn btn-secondary border-paper/30 text-paper hover:bg-paper hover:text-ink">
+                  Conocé TRAZA
+                </Link>
+                <a
+                  href={whatsappLink("Hola TRAZA, quiero asesoramiento de talle.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11px] font-medium uppercase tracking-[0.14em] text-paper/75 underline underline-offset-4 transition hover:text-paper"
+                >
+                  Te asesoramos por WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -389,31 +417,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-x pb-16 md:pb-24">
-        <div className="grid items-stretch gap-4 md:grid-cols-12 md:gap-0">
-          <div className="relative order-2 aspect-[4/5] overflow-hidden rounded-[22px] md:order-1 md:col-span-7 md:aspect-auto md:rounded-r-none">
-            <Image
-              src="/images/models/pexels-17065356.jpg"
-              alt="Modelo joven con anteojos de sol y campera liviana junto a un auto clásico"
-              fill
-              sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover object-[50%_25%]"
-            />
-          </div>
-          <div className="order-1 flex flex-col justify-between rounded-[22px] border border-line bg-paper-deep p-8 md:order-2 md:col-span-5 md:rounded-l-none md:border-l-0 md:p-10 lg:p-12">
-            <p className="eyebrow text-stone">Línea adolescentes</p>
-            <div className="my-8">
-              <h2 className="display-lg">Del 12 al 17.</h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone">
-                Misma actitud, otra medida. Remeras y buzos pensados para pibes de 12 a 17, con calces que acompañan el cuerpo y no lo aprietan.
-              </p>
-            </div>
-            <Link href="/categoria/adolescentes" className="btn btn-secondary w-full md:w-auto">
-              Ver línea adolescentes
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CampaignExpand
+        src="/images/models/pexels-17065356.jpg"
+        alt="Modelo joven con anteojos de sol y campera liviana junto a un auto clásico"
+        eyebrow="Línea adolescentes · 10 al 18"
+        title="Del 12 al 17."
+        copy="Misma actitud, otra medida. Remeras y buzos pensados para pibes de 12 a 17, con calces que acompañan el cuerpo y no lo aprietan."
+      >
+        <Link href="/categoria/adolescentes" className="btn btn-primary mt-6 w-full sm:w-auto">
+          Ver línea adolescentes
+        </Link>
+      </CampaignExpand>
 
       <section className="container-x pb-16 md:pb-24">
         <div className="grid grid-cols-2 overflow-hidden rounded-[22px] border border-line bg-paper-deep/40 md:grid-cols-4">
@@ -480,8 +494,9 @@ export default function HomePage() {
         </DemoNote>
       </section>
 
-      <section className="border-y border-line bg-paper-deep/40 py-16 md:py-24">
-        <div className="container-x">
+      <section className="relative overflow-hidden border-y border-line bg-paper-deep/40 py-16 md:py-24">
+        <DotGridBackdrop />
+        <div className="container-x relative">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow text-stone">
@@ -527,15 +542,16 @@ export default function HomePage() {
       </section>
 
       <section className="container-x py-16 md:py-24">
-        <div className="grid items-center gap-8 rounded-[26px] border border-line bg-paper-deep/60 p-8 md:grid-cols-2 md:p-12 lg:p-16">
-          <div>
+        <div className="relative isolate grid items-center gap-8 overflow-hidden rounded-[26px] border border-line bg-paper-deep/60 p-8 md:grid-cols-2 md:p-12 lg:p-16">
+          <AuroraBackdrop variant="brass" className="opacity-45" />
+          <div className="relative z-10">
             <p className="eyebrow text-stone">Atención real</p>
             <h2 className="display-lg mt-3">¿Dudás con el talle?</h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-stone">
               Escribinos con tu altura y contextura. Te responde una persona, no un bot. También podés pasar por cualquiera de los cuatro locales y probarte todo.
             </p>
           </div>
-          <div className="flex flex-col gap-3 md:items-end">
+          <div className="relative z-10 flex flex-col gap-3 md:items-end">
             <a href={whatsappLink("Hola TRAZA, necesito ayuda para elegir un talle.")} target="_blank" rel="noreferrer" className="btn btn-primary w-full md:w-auto">
               Hablar por WhatsApp
             </a>
