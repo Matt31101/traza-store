@@ -62,10 +62,9 @@ export default function HomePage() {
   return (
     <>
       {/*
-        Hero editorial a sangre completa (dirección CESTLAVIE/STRADA):
-        foto detrás de todo, titular en dos tipografías centrado en la
-        columna principal, rail de la cápsula a la derecha y marquee al pie.
-        El header sticky de la tienda se mantiene por encima del escenario.
+        Hero editorial a sangre completa:
+        foto centrada detrás de todo, titular en dos tipografías centrado y
+        marquee al pie. El header sticky de la tienda se mantiene por encima.
       */}
       <section className="tz-hero" aria-labelledby="tz-hero-title">
         <div className="tz-hero__stage">
@@ -109,53 +108,6 @@ export default function HomePage() {
             ]}
           />
         </div>
-
-        <aside className="tz-rail" aria-label="Datos de la cápsula 06">
-          <figure className="tz-thumb tz-thumb--tall">
-            <Image
-              src={editorialModels[0].src}
-              alt={editorialModels[0].alt}
-              fill
-              sizes="(max-width: 767px) 32vw, 80px"
-              className="tz-thumb__img tz-thumb__img--tall"
-            />
-            <figcaption className="tz-thumb__label">Cápsula 06</figcaption>
-          </figure>
-
-          <div className="tz-rail__mid">
-            <p className="tz-rail__drop">
-              <span>Cápsula 06</span>
-              <em>— Calle sin filtro</em>
-            </p>
-            <p className="tz-rail__index">01 / 06</p>
-          </div>
-
-          <div className="tz-rail__journal">
-            <p className="tz-rail__journal-label">Editorial</p>
-            <div className="tz-rail__stack">
-              <figure className="tz-thumb tz-thumb--wide">
-                <Image
-                  src={editorialModels[1].src}
-                  alt={editorialModels[1].alt}
-                  fill
-                  sizes="(max-width: 767px) 32vw, 160px"
-                  className="tz-thumb__img tz-thumb__img--wide"
-                />
-                <figcaption className="tz-thumb__label">Detalle 01</figcaption>
-              </figure>
-              <figure className="tz-thumb tz-thumb--wide">
-                <Image
-                  src={editorialModels[2].src}
-                  alt={editorialModels[2].alt}
-                  fill
-                  sizes="(max-width: 767px) 32vw, 160px"
-                  className="tz-thumb__img tz-thumb__img--wide"
-                />
-                <figcaption className="tz-thumb__label">Detalle 02</figcaption>
-              </figure>
-            </div>
-          </div>
-        </aside>
       </section>
 
       <div className="border-b border-line">

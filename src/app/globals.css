@@ -760,9 +760,9 @@
 }
 
 /* ==========================================================================
-   Hero editorial (dirección CESTLAVIE/STRADA)
-   Foto a sangre completa, titular en dos tipografías centrado en la columna
-   principal (79,6 %), rail de metadatos a la derecha y marquee al pie.
+   Hero editorial
+   Foto centrada a sangre completa, titular en dos tipografías centrado y
+   marquee al pie.
    El header global de la tienda se mantiene por encima (sticky con carrito).
    ========================================================================== */
 
@@ -774,7 +774,7 @@
 .tz-hero__stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20.4%;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   /* Compensa anuncio (36 px) + header (76 px) para que el hero cierre
      el primer viewport; si el anuncio se descarta, queda apenas más bajo. */
@@ -791,7 +791,7 @@
 
 .tz-hero__photo {
   object-fit: cover;
-  object-position: 42% center;
+  object-position: center;
   will-change: transform;
   animation-name: hero-drift;
   animation-duration: 1400ms;
@@ -804,8 +804,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0.28) 38%, rgba(18, 16, 14, 0) 64%),
-    linear-gradient(to top, rgba(18, 16, 14, 0.72) 0%, rgba(18, 16, 14, 0.3) 34%, transparent 58%);
+    radial-gradient(circle at center, rgba(18, 16, 14, 0.12) 0%, rgba(18, 16, 14, 0.44) 100%),
+    linear-gradient(to top, rgba(18, 16, 14, 0.76) 0%, rgba(18, 16, 14, 0.34) 36%, transparent 62%);
 }
 
 .tz-hero__copy {
@@ -919,232 +919,10 @@
   z-index: 4;
 }
 
-/* ---------- Rail derecho ---------- */
-
-.tz-rail {
-  position: absolute;
-  top: 3%;
-  bottom: 6%;
-  right: 0;
-  z-index: 3;
-  width: 20.4%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: stretch;
-  overflow: hidden;
-}
-
-.tz-rail__mid {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.tz-rail__drop {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.tz-rail__drop em {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 14px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.tz-rail__index {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-stone);
-}
-
-.tz-rail__journal {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tz-rail__journal-label {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.tz-rail__stack {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: -31px;
-}
-
-.tz-thumb {
-  position: relative;
-  overflow: hidden;
-  background: var(--color-moss);
-  flex-shrink: 0;
-  margin: 0;
-}
-
-.tz-thumb__img {
-  object-fit: cover;
-  will-change: transform;
-  animation-name: hero-drift;
-  animation-duration: 1400ms;
-  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  animation-fill-mode: both;
-}
-
-.tz-thumb__img--tall {
-  object-position: 50% 20%;
-}
-
-.tz-thumb__img--wide {
-  object-position: 62% 55%;
-}
-
-.tz-thumb__label {
-  position: absolute;
-  left: 6px;
-  bottom: 5px;
-  z-index: 1;
-  font-size: 8.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.tz-thumb::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 55%;
-  background: linear-gradient(to top, rgba(18, 16, 14, 0.85) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-.tz-thumb--tall {
-  width: 64px;
-  aspect-ratio: 1 / 2.2;
-  align-self: center;
-}
-
-.tz-thumb--tall .tz-thumb__label {
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 7.5px;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.tz-thumb--wide {
-  width: 138px;
-  height: 49px;
-}
-
-/* 1024–1279: rail al 22 % */
-@media (max-width: 1279px) and (min-width: 1024px) {
-  .tz-hero__stage {
-    grid-template-columns: minmax(0, 1fr) 22%;
-  }
-
-  .tz-rail {
-    width: 22%;
-  }
-
-  .tz-thumb--wide {
-    width: 110px;
-    height: 40px;
-  }
-
-  .tz-thumb--tall {
-    width: 56px;
-  }
-}
-
-/* 768–1023: el rail baja a una banda con la tira de miniaturas */
+/* 768–1023: menor padding inferior para el copy */
 @media (max-width: 1023px) {
-  .tz-hero__stage {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: max(600px, calc(100svh - 112px));
-  }
-
   .tz-hero__copy {
     padding-bottom: clamp(64px, 9vh, 96px);
-  }
-
-  .tz-rail {
-    position: static;
-    width: auto;
-    overflow: visible;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 26px 10px;
-    padding: 26px 24px 32px;
-    border-top: 1px solid var(--color-line);
-    background: var(--color-paper);
-  }
-
-  .tz-rail__mid {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 18px 20px;
-  }
-
-  .tz-rail__index {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-
-  .tz-thumb--tall {
-    grid-column: 1;
-    grid-row: 2;
-    width: 100%;
-    height: 116px;
-    aspect-ratio: auto;
-    align-self: auto;
-  }
-
-  .tz-rail__journal {
-    grid-column: 2 / -1;
-    grid-row: 2;
-    align-items: stretch;
-    gap: 8px;
-  }
-
-  .tz-rail__journal-label {
-    display: none;
-  }
-
-  .tz-rail__stack {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 0;
-    height: 100%;
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .tz-thumb--wide {
-    width: 100%;
-    height: 100%;
-    min-height: 116px;
   }
 }
 
@@ -1157,11 +935,7 @@
   .tz-hero__shade {
     background:
       linear-gradient(to top, #12100e 0%, rgba(18, 16, 14, 0.72) 32%, rgba(18, 16, 14, 0.1) 62%, transparent 80%),
-      linear-gradient(90deg, rgba(18, 16, 14, 0.4) 0%, transparent 60%);
-  }
-
-  .tz-hero__photo {
-    object-position: 58% center;
+      radial-gradient(circle at center, rgba(18, 16, 14, 0.1) 0%, rgba(18, 16, 14, 0.36) 100%);
   }
 
   .tz-hero__copy {
@@ -1188,27 +962,5 @@
     height: 44px;
     width: 100%;
     max-width: 260px;
-  }
-
-  .tz-rail {
-    padding: 22px 20px 32px;
-    gap: 22px 8px;
-  }
-
-  .tz-rail__mid {
-    grid-template-columns: 1fr;
-  }
-
-  .tz-rail__index {
-    grid-column: 1;
-    justify-self: start;
-  }
-
-  .tz-thumb--tall {
-    height: 96px;
-  }
-
-  .tz-thumb--wide {
-    min-height: 96px;
   }
 }
