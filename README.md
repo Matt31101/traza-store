@@ -39,6 +39,7 @@ npm run deploy:pages    # build + push de out/ a la rama gh-pages
 - En el export no hay servidor: `/api/*` se resuelve en el navegador desde `src/lib/api-client.ts` y las páginas leen los parámetros con `useSearchParams` (por eso el pedido es `/pedido/?id=TZ-…` y no una ruta dinámica).
 - `next/image` usa un loader propio (`src/lib/image-loader.ts`) para anteponer el `basePath` a las imágenes de `public`.
 - La imagen social es estática (`public/images/og-traza.png`): en Pages no hay runtime para generarla con `next/og`.
+- Limitación de GitHub Pages: `robots.txt` solo se lee en la raíz del dominio, así que en un project page hay que dar de alta el sitemap a mano en Search Console (`https://matt31101.github.io/traza-store/sitemap.xml`).
 
 ---
 
@@ -267,10 +268,10 @@ Conectar el cliente y reemplazar `src/lib/data` por consultas es el siguiente pa
 
 ## Verificación rápida
 
-Estado al último build (`npm run build` + `npm start -- -p 3100`):
+Estado al último build y al sitio publicado (`https://matt31101.github.io/traza-store/`):
 
-- [x] `npm run build` sin errores ni advertencias (61 páginas generadas).
-- [x] `npm run test:smoke`, `npm run check:seo`, `npm run test:a11y` y `npm run test:e2e` sin fallas (45/45 comprobaciones e2e, 0 textos bajo AA a 390 y 1440 px).
+- [x] `npm run build` y `npm run build:pages` sin errores (61 páginas).
+- [x] `npm run test:smoke`, `npm run check:seo`, `npm run test:a11y` y `npm run test:e2e` sin fallas sobre el sitio publicado (45/45 e2e, 0 textos bajo AA a 390 y 1440 px, 0 problemas de metadata).
 - [x] Efectos de React Bits activos en hero, categorías, cifras y ficha de producto, con respeto por `prefers-reduced-motion`.
 - [x] Home, tienda, categoría, producto, carrito, checkout y pedido navegables a 390 px, sin desborde horizontal ni imágenes rotas.
 - [x] Filtros de la PLP funcionan con teclado y en móvil; la URL refleja talle, color y orden.
