@@ -1,6 +1,8 @@
 // Revisa metadata básica (title, description, canonical, h1, JSON-LD) de cada ruta.
 // Uso: node scripts/check-seo.mjs [baseUrl]
 const base = process.argv[2] ?? "http://localhost:3100";
+const basePath = new URL(base).pathname.replace(/\/+$/, "");
+const canonicalPathFor = (route) => `${basePath}${route.split("?")[0]}`.replace(/\/+$/, "") || "/";
 
 const routes = [
   "/",
@@ -71,7 +73,17 @@ for (const route of routes) {
     problems.push(`description fuera de rango (${description.length})`);
   }
   if (!canonical && !noindex) problems.push("sin canonical");
-  if (canonical && !canonical.startsWith("https://traza.com.ar")) problems.push(`canonical raro: ${canonical}`);
+  if (canonical) {
+    let pathname = null;
+    try {
+      pathname = new URL(canonical).pathname.replace(/\/+$/, "") || "/";
+    } catch {
+      pathname = null;
+    }
+    if (!canonical.startsWith("https://") || pathname !== canonicalPathFor(route)) {
+      problems.push(`canonical raro: ${canonical}`);
+    }
+  }
   if (response.status === 200 && h1s.length !== 1) problems.push(`h1: ${h1s.length}`);
 
   issues += problems.length;

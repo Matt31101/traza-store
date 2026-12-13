@@ -1,0 +1,50 @@
+﻿
+Auditor├¡a a 390 px
+
+Ô£ô ruta /  ÔåÆ h1 "Calce propio Calce propio" ┬À 40 imgs
+Ô£ô ruta /tienda  ÔåÆ h1 "Toda la tienda." ┬À 16 imgs
+Ô£ô ruta /tienda?talle=M&color=negro&orden=precio-asc  ÔåÆ h1 "Toda la tienda." ┬À 10 imgs
+Ô£ô ruta /categoria/remeras  ÔåÆ h1 "Remeras." ┬À 6 imgs
+Ô£ô ruta /categoria/denim  ÔåÆ h1 "Denim y pantalones." ┬À 8 imgs
+Ô£ô ruta /categoria/adolescentes  ÔåÆ h1 "Adolescentes." ┬À 4 imgs
+Ô£ô ruta /coleccion/nuevo-ingreso  ÔåÆ h1 "Nuevo ingreso." ┬À 10 imgs
+Ô£ô ruta /colecciones  ÔåÆ h1 "C├ípsulas, no temporadas." ┬À 7 imgs
+Ô£ô ruta /buscar?q=remera  ÔåÆ h1 "ÔÇ£remeraÔÇØ" ┬À 8 imgs
+Ô£ô ruta /producto/remera-over-bruma  ÔåÆ h1 "Remera Over Bruma Remera Over Bruma" ┬À 12 imgs
+Ô£ô ruta /producto/jean-baggy-663  ÔåÆ h1 "Jean Baggy 663 Jean Baggy 663" ┬À 12 imgs
+Ô£ô ruta /carrito  ÔåÆ h1 "Todav├¡a est├í vac├¡o." ┬À 6 imgs
+Ô£ô ruta /checkout  ÔåÆ h1 "No hay nada para pagar." ┬À 0 imgs
+Ô£ô ruta /seguimiento  ÔåÆ h1 "┬┐D├│nde est├í mi pedido?" ┬À 0 imgs
+Ô£ô ruta /cuenta  ÔåÆ h1 "Hola de nuevo." ┬À 0 imgs
+Ô£ô ruta /locales  ÔåÆ h1 "Cuatro puertas abiertas." ┬À 4 imgs
+Ô£ô ruta /ayuda  ÔåÆ h1 "Estamos para eso." ┬À 0 imgs
+Ô£ô ruta /envios  ÔåÆ h1 "De nuestro local a tu puerta." ┬À 0 imgs
+Ô£ô ruta /cambios-y-devoluciones  ÔåÆ h1 "Si no te queda, lo resolvemos." ┬À 0 imgs
+Ô£ô ruta /guia-de-talles  ÔåÆ h1 "Medidas reales, no promesas." ┬À 0 imgs
+Ô£ô ruta /faq  ÔåÆ h1 "Todo claro antes de comprar." ┬À 0 imgs
+Ô£ô ruta /nosotros  ÔåÆ h1 "La calle no se imita." ┬À 2 imgs
+Ô£ô ruta /contacto  ÔåÆ h1 "Hablemos." ┬À 0 imgs
+Ô£ô ruta /legales  ÔåÆ h1 "La letra chica, clara." ┬À 0 imgs
+Ô£ô ruta /admin  ÔåÆ h1 "Resumen del negocio" ┬À 0 imgs
+Ô£ô ruta /admin/productos  ÔåÆ h1 "Productos" ┬À 16 imgs
+Ô£ô ruta /admin/pedidos  ÔåÆ h1 "Pedidos" ┬À 0 imgs
+Ô£ô ruta /pedido?id=TZ-9K2A1  ÔåÆ h1 "TZ-9K2A1" ┬À 2 imgs
+Ô£ô ruta /no-existe-404  ÔåÆ h1 "Esta p├ígina no existe." ┬À 0 imgs
+Ô£ô men├║ m├│vil abre, navega y cierra  ÔåÆ 6 enlaces
+Ô£ô filtros de la tienda actualizan el listado y la URL  ÔåÆ 16 PRODUCTOS ÔåÆ 6 PRODUCTOS ┬À ?talle=M
+Ô£ô agregar al carrito desde la ficha de producto  ÔåÆ Abrir carrito, 1 producto
+Ô£ô el carrito lista el producto y acepta el cup├│n TRAZA10  ÔåÆ cup├│n aplicado
+Ô£ô checkout valida los datos obligatorios  ÔåÆ Ingres├í un email v├ílido.
+Ô£ô checkout paso 1 y 2 con env├¡o a domicilio  ÔåÆ Env├¡o a domicilio ┬À Mar del Plata ┬À 24 a 48 h
+Ô£ô resumen con transferencia (20%) + cup├│n (10%) y env├¡o  ÔåÆ subtotal 53400 ┬À descuento 16020 ┬À env├¡o 4900 ┬À total $ 42.280
+Ô£ô cambiar a Mercado Pago quita el 20% de transferencia  ÔåÆ $ 52.960
+Ô£ô confirmar pedido y llegar a la p├ígina de confirmaci├│n  ÔåÆ TZ-CTIC9FVT
+Ô£ô el carrito queda vac├¡o despu├®s de comprar  ÔåÆ Abrir carrito, 0 productos
+Ô£ô seguimiento encuentra el pedido por su n├║mero  ÔåÆ TZ-CTIC9FVT
+Ô£ô cuenta demo registra, muestra el pedido y cierra sesi├│n  ÔåÆ historial correcto
+Ô£ô el panel de administraci├│n lista el pedido nuevo  ÔåÆ TZ-CTIC9FVT Ana P├®rez ana.perez@example.com 13/12/26 Transferencia Domicilio PENDIENTE $ 42.280 
+Ô£ô newsletter confirma la suscripci├│n  ÔåÆ suscrito
+Ô£ô contacto env├¡a el formulario y rechaza datos inv├ílidos  ÔåÆ validaci├│n y env├¡o correctos
+Ô£ô b├║squeda muestra resultados  ÔåÆ 10 productos
+
+45/45 comprobaciones correctas.

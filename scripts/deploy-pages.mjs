@@ -35,6 +35,10 @@ run("git", ["add", "-A"], temp);
 run("git", ["commit", "-m", "Publicar build estático en GitHub Pages"], temp);
 run("git", ["remote", "add", "origin", repo], temp);
 run("git", ["push", "--force", "origin", "gh-pages"], temp);
-rmSync(temp, { recursive: true, force: true });
+try {
+  rmSync(temp, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+} catch {
+  console.warn(`No se pudo borrar ${temp}; se puede eliminar a mano.`);
+}
 
 console.log("Publicado en https://matt31101.github.io/traza-store/");
