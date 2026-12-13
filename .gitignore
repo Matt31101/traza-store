@@ -50,3 +50,4 @@ e2e-pages.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+*-live.log
