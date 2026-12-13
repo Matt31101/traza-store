@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site, siteUrl } from "@/lib/config";
 import { Analytics } from "@/components/site/analytics";
 
-const fraunces = localFont({
-  src: "../../public/fonts/fraunces-latin.woff2",
-  variable: "--font-fraunces",
-  weight: "300 600",
-  style: "normal",
+/* Dirección visual editorial monocroma cálida (misma familia que CESTLAVIE):
+   Archivo para UI y titulares en mayúsculas; Instrument Serif para acentos
+   en itálica y títulos de sección. */
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-archivo",
   display: "swap",
-  preload: true,
 });
 
-const interTight = localFont({
-  src: "../../public/fonts/inter-tight-latin.woff2",
-  variable: "--font-inter-tight",
-  weight: "400 600",
-  style: "normal",
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
-  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -68,14 +68,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0c0b",
+  themeColor: "#12100e",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={`${fraunces.variable} ${interTight.variable}`}>
-      <body className="grain">
+    <html lang="es-AR" className={`${archivo.variable} ${instrumentSerif.variable}`}>
+      <body>
         {children}
         <Analytics />
       </body>

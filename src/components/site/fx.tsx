@@ -79,8 +79,8 @@ export function AuroraBackdrop({
         <Aurora
           colorStops={
             variant === "brass"
-              ? ["#c9a86a", "#7d6a41", "#a9c7b4"]
-              : ["#3e6b54", "#a9c7b4", "#c9a86a"]
+              ? ["#7e7160", "#4b4741", "#a8a5a0"]
+              : ["#4b4741", "#a8a5a0", "#7e7160"]
           }
           amplitude={1}
           blend={0.62}
@@ -113,8 +113,8 @@ export function DotGridBackdrop({ className }: { className?: string }) {
         <DotGrid
           dotSize={2.2}
           gap={26}
-          baseColor="#24352c"
-          activeColor="#a9c7b4"
+          baseColor="#1a1713"
+          activeColor="#a8a5a0"
           proximity={170}
           strength={0.7}
           swell={0.5}

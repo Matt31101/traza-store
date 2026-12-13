@@ -3,10 +3,10 @@ import Link from "next/link";
 export function Logo({ className = "", onClick }: { className?: string; onClick?: () => void }) {
   return (
     <Link href="/" aria-label="TRAZA — Inicio" className={`inline-flex items-baseline leading-none ${className}`} onClick={onClick}>
-      <span className="font-display text-[27px] font-medium leading-none tracking-[-0.02em] md:text-[31px]">
+      <span className="font-sans text-[18px] font-bold uppercase leading-none tracking-[0.06em]">
         Traza
+        <sup className="ml-[1px] align-super font-sans text-[8px] font-bold leading-none opacity-70">.</sup>
       </span>
-      <span className="ml-[1px] font-display text-[27px] font-medium leading-none text-rust md:text-[31px]">.</span>
     </Link>
   );
 }

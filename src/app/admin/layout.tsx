@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <header className="border-b border-line bg-ink text-paper">
         <div className="flex h-14 items-center justify-between px-4 md:px-6">
           <div className="flex items-center gap-4">
-            <Logo className="text-paper [&_span:last-child]:text-moss" />
+            <Logo className="text-paper" />
             <span className="border border-paper/30 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-paper/70">
               Admin demo
             </span>

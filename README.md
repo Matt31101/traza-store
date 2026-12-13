@@ -142,10 +142,10 @@ node scripts/e2e.mjs http://localhost:3200/traza-store
 
 Todo se controla desde `src/app/globals.css` y `src/lib/config.ts`.
 
-- **Paleta:** carbón `#0A0C0B`, superficie `#121814`, marfil `#F1EEE7`, piedra `#9CA096`, salvia `#A9C7B4`, salvia clara `#C6DDCB`, latón `#C9A86A` y salvia profunda `#3E6B54` para acentos sobre marfil.
-- **Tipografía:** Fraunces (display serif variable, óptica 9–144) e Inter Tight (texto), servidas localmente desde `public/fonts` con `next/font/local`.
-- **Layout:** editorial oscuro, tarjetas redondeadas (12–28 px), bordes finos `rgba(241,238,231,.12)`, secciones numeradas y mucho aire.
-- **Efectos:** grano sutil, superficies glass con `backdrop-filter`, revelado `rise` al hacer scroll, hover con elevación y zoom lento de imagen, marquesina de beneficios y barra fina de progreso de lectura. Todo respeta `prefers-reduced-motion`.
+- **Paleta:** monocroma cálida editorial (misma dirección que CESTLAVIE): tinta `#12100E`, superficie `#1A1713`, papel `#F4EFE7`, papel apagado `#A8A5A0`, arena `#7E7160` y piedra `#4B4741` para acentos sobre papel. Los nombres de token se conservan (`paper` = fondo oscuro, `ink` = texto claro, `rust`/`brass` = acentos ahora en papel/papel apagado) para no reescribir cada componente.
+- **Tipografía:** Archivo (400–800) para UI, navegación y titulares en mayúsculas, e Instrument Serif (400, itálica) para títulos de sección y acentos en itálica, vía `next/font/google`. Los archivos locales de Fraunces e Inter Tight en `public/fonts` quedaron sin uso tras el restyle.
+- **Layout:** editorial oscuro con mucho aire. El hero de la home es a sangre completa: foto detrás de todo, titular en dos tipografías (`CALCE` en Archivo 800 + `propio.` en serif itálica) centrado en la columna principal, rail de la cápsula con miniaturas a la derecha en desktop y marquee de beneficios al pie con separadores `*`. El resto de las secciones mantiene tarjetas redondeadas (12–28 px), bordes finos `rgba(244,239,231,.14)` y secciones numeradas.
+- **Efectos:** superficies glass con `backdrop-filter` en el header sticky, revelado `rise` al hacer scroll, hover con elevación y zoom lento de imagen, marquesina de beneficios y barra fina de progreso de lectura. Todo respeta `prefers-reduced-motion`.
 - **Fotografía:** grado común (`saturate(.9) contrast(1.05) brightness(.96)`), recortes 4:5 en producto y categorías, 3:4 en editorial y encuadres con `object-position` por foto. Las fotos de personas son de demostración (ver créditos).
 - **Componentes:** `.btn` (primary, secondary, light, dark), `.field`, `.eyebrow`, `.display-hero/xl/lg/sm`, `.surface`, `.glass`, `.img-zoom`, `.reveal`, `.animate-rise`.
 - **Mobile-first:** diseñado a 390 px; breakpoints en 640, 768, 1024 y 1280.
@@ -154,15 +154,15 @@ Todo se controla desde `src/app/globals.css` y `src/lib/config.ts`.
 
 Los componentes animados se descargaron del registro público de [React Bits](https://reactbits.dev) (MIT + Commons Clause) en su variante TypeScript + Tailwind y viven en `src/components/react-bits`:
 
-- **BlurText:** el `h1` del hero y el nombre en la ficha de producto se resuelven desde desenfoque; también la cápsula “Calle sin filtro”. Se le agregó la prop `as` para poder renderizar `h1` sin romper la semántica.
-- **ShinyText:** brillo de latón que recorre el badge de temporada y el eyebrow del panel marfil.
-- **CountUp:** las cifras del hero (prendas, locales, días de cambio) cuentan al entrar en pantalla.
-- **SpotlightCard:** foco de luz salvia que sigue al puntero sobre las tarjetas de categoría.
-- **Magnet:** el botón circular de la cápsula se acerca al cursor.
-- **StarBorder:** borde con estela de estrellas en el CTA principal del hero.
-- **Aurora:** luz ambiental WebGL detrás del hero, del panel “La forma TRAZA” y del bloque de asesoramiento; en mobile o con movimiento reducido se reemplaza por un degradado CSS equivalente.
+- **BlurText:** el nombre en la ficha de producto se resuelve desde desenfoque. Se le agregó la prop `as` para poder renderizar `h1` sin romper la semántica. (El hero actual usa entrada CSS `rise`, sin JS.)
+- **ShinyText:** brillo neutro que recorre el eyebrow del panel marfil “La forma TRAZA”.
+- **CountUp:** las cifras bajo el hero (prendas, locales, días de cambio) cuentan al entrar en pantalla.
+- **SpotlightCard:** foco de luz neutro cálido que sigue al puntero sobre las tarjetas de categoría.
+- **Magnet:** sin uso tras el restyle del hero; el componente queda en la librería.
+- **StarBorder:** sin uso tras el restyle del hero; el componente queda en la librería.
+- **Aurora:** luz ambiental WebGL cálida detrás del panel “La forma TRAZA” y del bloque de asesoramiento; en mobile o con movimiento reducido se reemplaza por un degradado CSS equivalente.
 - **DotGrid:** grilla de puntos interactiva en la sección de locales, solo en desktop y montada al acercarse al viewport.
-- **GlareHover:** reflejo de latón que cruza las tarjetas de categoría al pasar el puntero.
+- **GlareHover:** reflejo arena que cruza las tarjetas de categoría al pasar el puntero.
 - **ScrollExpand:** bloque editorial de la línea adolescentes que se expande a pantalla completa con el scroll; en mobile se muestra como foto fija para no sumar un viewport extra.
 
 Los efectos WebGL se cargan en chunks aparte con `next/dynamic` y se montan recién cuando el bloque entra en pantalla (o nunca en mobile). Eso mantiene el JS inicial liviano: la home queda en ~181 kB de First Load JS. Requieren `motion` (`npm install` ya lo resuelve). Todos respetan `prefers-reduced-motion` y están limitados a interacciones de puntero o a la primera entrada en viewport para no comprometer el rendimiento móvil.

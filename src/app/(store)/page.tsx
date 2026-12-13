@@ -5,11 +5,8 @@ import { Reveal } from "@/components/site/reveal";
 import { DemoNote } from "@/components/site/demo-note";
 import { Marquee } from "@/components/site/marquee";
 import { ProductCard } from "@/components/product/product-card";
-import BlurText from "@/components/react-bits/BlurText/BlurText";
 import ShinyText from "@/components/react-bits/ShinyText/ShinyText";
 import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
-import Magnet from "@/components/react-bits/Magnet/Magnet";
-import StarBorder from "@/components/react-bits/StarBorder/StarBorder";
 import CountUp from "@/components/react-bits/CountUp/CountUp";
 import GlareHover from "@/components/react-bits/GlareHover/GlareHover";
 import { AuroraBackdrop, CampaignExpand, DotGridBackdrop } from "@/components/site/fx";
@@ -64,135 +61,119 @@ const editorialModels = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero editorial */}
-      <section className="container-x pt-4 md:pt-6">
-        <div className="relative isolate min-h-[600px] overflow-hidden rounded-[26px] border border-line bg-paper-deep md:min-h-[680px]">
-          <Image
-            src="/images/models/pexels-35374302.jpg"
-            alt="Editorial de indumentaria urbana TRAZA en una calle de Mar del Plata"
-            fill
-            priority
-            sizes="100vw"
-            className="photo-grade animate-hero-drift object-cover object-[58%_center]"
-          />
-          <AuroraBackdrop className="opacity-60 mix-blend-screen" />
-          <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/45 to-night/10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-night/70 via-transparent to-transparent" />
+      {/*
+        Hero editorial a sangre completa (dirección CESTLAVIE/STRADA):
+        foto detrás de todo, titular en dos tipografías centrado en la
+        columna principal, rail de la cápsula a la derecha y marquee al pie.
+        El header sticky de la tienda se mantiene por encima del escenario.
+      */}
+      <section className="tz-hero" aria-labelledby="tz-hero-title">
+        <div className="tz-hero__stage">
+          <div className="tz-hero__media">
+            <Image
+              src="/images/models/pexels-35374302.jpg"
+              alt="Editorial de indumentaria urbana TRAZA en una calle de Mar del Plata"
+              fill
+              priority
+              sizes="100vw"
+              className="tz-hero__photo"
+            />
+          </div>
+          <div className="tz-hero__shade" aria-hidden="true" />
 
-          <div className="relative flex min-h-[600px] flex-col justify-between p-6 md:min-h-[680px] md:p-10 lg:p-12">
-            <div className="flex items-start justify-between gap-4">
-              <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-ink/20 bg-night/25 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-ink/85 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-rust" />
-                <ShinyText
-                  text={`Nueva temporada · ${site.city}`}
-                  color="#F1EEE7"
-                  shineColor="#C9A86A"
-                  speed={5}
-                  shineWidth={28}
-                  trigger="view"
-                />
-              </p>
-              <p className="hidden text-[9px] uppercase tracking-[0.34em] text-ink/60 [writing-mode:vertical-rl] md:block">
-                Hecho en Mar del Plata
-              </p>
-            </div>
-
-            <div className="max-w-3xl">
-              <BlurText
-                as="h1"
-                text="Calce propio"
-                className="display-hero max-w-[6.4ch] text-ink after:content-['.'] after:text-rust"
-                animateBy="words"
-                direction="bottom"
-                delay={150}
-                stepDuration={0.5}
-                trigger="load"
-              />
-              <p className="animate-rise mt-6 max-w-md text-sm leading-relaxed text-ink/70 [animation-delay:160ms] md:text-base">
-                Denim, frisa y básicos con la caída justa. Diseñado para la calle, no para la vidriera.
-              </p>
-              <div className="animate-rise mt-8 flex flex-wrap items-center gap-3 [animation-delay:240ms]">
-                <StarBorder
-                  as={Link}
-                  href="/tienda"
-                  color="#C9A86A"
-                  trailColor="#E4CFA1"
-                  backgroundColor="#A9C7B4"
-                  textColor="#0B110D"
-                  borderColor="rgba(241,238,231,0.3)"
-                  radius={999}
-                  thickness={1}
-                  duration={6}
-                  trailLength={0.28}
-                  glow={0.5}
-                  className="px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] hover:brightness-105"
-                >
-                  Ver la tienda
-                </StarBorder>
-                <Link
-                  href="/coleccion/nuevo-ingreso"
-                  className="btn border-ink/35 bg-ink/10 text-ink backdrop-blur-md hover:border-ink hover:bg-ink hover:text-paper"
-                >
-                  Nuevo ingreso
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-10 flex items-end justify-between gap-4 border-t border-ink/20 pt-5">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-ink/60">Cápsula 06</p>
-                <BlurText
-                  text="Calle sin filtro"
-                  className="mt-1 font-display text-2xl leading-none text-ink md:text-3xl"
-                  animateBy="words"
-                  direction="top"
-                  delay={90}
-                  stepDuration={0.45}
-                  trigger="view"
-                />
-              </div>
-              <span className="scroll-cue hidden pb-1 md:inline-flex" aria-hidden="true">
-                Deslizá
-                <span className="scroll-cue__line" />
-              </span>
-              <Magnet padding={90} magnetStrength={3.5} wrapperClassName="shrink-0">
-                <Link
-                  href="/coleccion/nuevo-ingreso"
-                  className="grid h-12 w-12 place-items-center rounded-full border border-ink/40 text-ink backdrop-blur-sm transition hover:bg-ink hover:text-paper"
-                  aria-label="Ver la cápsula"
-                >
-                  <ArrowUpRightIcon className="h-5 w-5" />
-                </Link>
-              </Magnet>
+          <div className="tz-hero__copy">
+            <h1 className="tz-hero__title" id="tz-hero-title">
+              <span className="tz-hero__line">Calce</span>{" "}
+              <span className="tz-hero__line tz-hero__line--serif">propio.</span>
+            </h1>
+            <p className="tz-hero__intro">
+              Denim, frisa y básicos con la caída justa. Diseñado para la calle, no para la vidriera.
+            </p>
+            <div className="tz-hero__actions">
+              <Link className="tz-cta-pill" href="/tienda">
+                Ver la tienda
+              </Link>
+              <Link className="tz-cta-link" href="/coleccion/nuevo-ingreso">
+                Nuevo ingreso
+              </Link>
             </div>
           </div>
+
+          <Marquee
+            className="tz-marquee"
+            items={[
+              "Envío gratis desde $200.000",
+              "20% OFF con transferencia",
+              "3 y 6 cuotas sin interés",
+              "Retiro gratis en 4 locales",
+            ]}
+          />
         </div>
 
-        <dl className="grid grid-cols-3 divide-x divide-line border-x border-b border-line">
-          {[
-            { label: "Prendas en tienda", to: 16 },
-            { label: "Locales", to: stores.length },
-            { label: "Días para cambiar", to: commerce.returnDays },
-          ].map((item) => (
-            <div key={item.label} className="px-4 py-6 md:px-8 md:py-8">
-              <dt className="text-[9px] uppercase tracking-[0.18em] text-stone md:text-[10px]">{item.label}</dt>
-              <dd className="mt-2 font-display text-3xl leading-none md:text-4xl">
-                <CountUp to={item.to} duration={1.8} easing="expo" />
-              </dd>
+        <aside className="tz-rail" aria-label="Datos de la cápsula 06">
+          <figure className="tz-thumb tz-thumb--tall">
+            <Image
+              src={editorialModels[0].src}
+              alt={editorialModels[0].alt}
+              fill
+              sizes="(max-width: 767px) 32vw, 80px"
+              className="tz-thumb__img tz-thumb__img--tall"
+            />
+            <figcaption className="tz-thumb__label">Cápsula 06</figcaption>
+          </figure>
+
+          <div className="tz-rail__mid">
+            <p className="tz-rail__drop">
+              <span>Cápsula 06</span>
+              <em>— Calle sin filtro</em>
+            </p>
+            <p className="tz-rail__index">01 / 06</p>
+          </div>
+
+          <div className="tz-rail__journal">
+            <p className="tz-rail__journal-label">Editorial</p>
+            <div className="tz-rail__stack">
+              <figure className="tz-thumb tz-thumb--wide">
+                <Image
+                  src={editorialModels[1].src}
+                  alt={editorialModels[1].alt}
+                  fill
+                  sizes="(max-width: 767px) 32vw, 160px"
+                  className="tz-thumb__img tz-thumb__img--wide"
+                />
+                <figcaption className="tz-thumb__label">Detalle 01</figcaption>
+              </figure>
+              <figure className="tz-thumb tz-thumb--wide">
+                <Image
+                  src={editorialModels[2].src}
+                  alt={editorialModels[2].alt}
+                  fill
+                  sizes="(max-width: 767px) 32vw, 160px"
+                  className="tz-thumb__img tz-thumb__img--wide"
+                />
+                <figcaption className="tz-thumb__label">Detalle 02</figcaption>
+              </figure>
             </div>
-          ))}
-        </dl>
+          </div>
+        </aside>
       </section>
 
-      <Marquee
-        className="mt-10"
-        items={[
-          "Envío gratis desde $200.000",
-          "20% OFF con transferencia",
-          "3 y 6 cuotas sin interés",
-          "Retiro gratis en 4 locales",
-        ]}
-      />
+      <div className="border-b border-line">
+          <dl className="container-x grid grid-cols-3 divide-x divide-line">
+            {[
+              { label: "Prendas en tienda", to: 16 },
+              { label: "Locales", to: stores.length },
+              { label: "Días para cambiar", to: commerce.returnDays },
+            ].map((item) => (
+              <div key={item.label} className="px-4 py-6 md:px-8 md:py-8">
+                <dt className="text-[9px] uppercase tracking-[0.18em] text-stone md:text-[10px]">{item.label}</dt>
+                <dd className="mt-2 font-display text-3xl leading-none md:text-4xl">
+                  <CountUp to={item.to} duration={1.8} easing="expo" />
+                </dd>
+              </div>
+            ))}
+          </dl>
+      </div>
 
       <section className="container-x py-16 md:py-24">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
@@ -217,7 +198,7 @@ export default function HomePage() {
               <GlareHover
                 width="100%"
                 borderRadius="22px"
-                glareColor="#c9a86a"
+                glareColor="#7e7160"
                 glareOpacity={0.3}
                 glareAngle={-38}
                 glareSize={34}
@@ -230,7 +211,7 @@ export default function HomePage() {
                 <SpotlightCard
                   className="w-full rounded-[22px]"
                   style={{ padding: 0 }}
-                  spotlightColor="rgba(169, 199, 180, 0.38)"
+                  spotlightColor="rgba(244, 239, 231, 0.16)"
                   spotlightSize={340}
                   softness={0.7}
                 >
@@ -362,7 +343,7 @@ export default function HomePage() {
             <AuroraBackdrop variant="brass" className="opacity-55" />
             <div className="relative z-10 flex h-full flex-col justify-between">
               <p className="eyebrow text-paper/75">
-                <ShinyText text="La forma TRAZA" color="#F1EEE7" shineColor="#C9A86A" speed={6} shineWidth={34} trigger="view" />
+                <ShinyText text="La forma TRAZA" color="#F4EFE7" shineColor="#A8A5A0" speed={6} shineWidth={34} trigger="view" />
               </p>
               <div className="my-10 md:my-14">
                 <h2 className="display-xl">

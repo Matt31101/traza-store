@@ -28,8 +28,8 @@ export function Footer() {
 
       <div className="container-x grid gap-10 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-4">
-          <p className="font-display text-3xl font-medium tracking-[-0.02em]">
-            Traza<span className="text-rust">.</span>
+          <p className="font-sans text-2xl font-bold uppercase leading-none tracking-[0.06em]">
+            Traza<span className="text-stone">.</span>
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/60">
             Indumentaria urbana hecha en {site.city}. No seguimos la calle: la vestimos.
