@@ -50,8 +50,8 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       </Link>
 
       <div className="flex flex-1 flex-col pt-4">
-        <div className="flex items-start justify-between gap-3">
-          <Link href={`/producto/${product.slug}`} className="block">
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+          <Link href={`/producto/${product.slug}`} className="block min-w-0">
             <p className="text-[9px] font-medium uppercase tracking-[0.16em] text-stone">{category?.name}</p>
             <h3 className="mt-1 font-display text-lg leading-tight tracking-[-0.01em] md:text-xl">
               {product.name}
