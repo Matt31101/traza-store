@@ -963,4 +963,29 @@
     width: 100%;
     max-width: 260px;
   }
+
+  /* Piso tipográfico en pantalla chica: las etiquetas de 9–10,5 px se leen
+     mal a un brazo de distancia, así que las subimos un escalón sin tocar
+     el resto de la escala. Como esta hoja no vive en @layer, gana sobre las
+     utilidades de Tailwind. */
+  .text-\[9px\] {
+    font-size: 10px;
+  }
+
+  .text-\[10px\] {
+    font-size: 11px;
+  }
+
+  .text-\[10\.5px\],
+  .tz-cta-pill,
+  .tz-cta-link {
+    font-size: 12px;
+  }
+
+  /* El tracking amplio de las etiquetas en mayúscula ayuda en desktop pero
+     en 390 px cuesta: lo cerramos un poco. */
+  .tracking-\[0\.18em\],
+  .tracking-\[0\.2em\] {
+    letter-spacing: 0.12em;
+  }
 }
