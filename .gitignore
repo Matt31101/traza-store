@@ -51,3 +51,7 @@ e2e-pages.log
 *.tsbuildinfo
 next-env.d.ts
 *-live.log
+
+# local audits and API dumps
+audit-classes.txt
+user.json

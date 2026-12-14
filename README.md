@@ -2,6 +2,8 @@
 
 Tienda de ropa urbana mobile-first construida con Next.js 15 (App Router), TypeScript estricto, Tailwind CSS v4 y Supabase. Incluye catálogo, ficha de producto, carrito, checkout de 3 pasos, seguimiento de pedidos, cuenta demo, páginas institucionales y un panel de administración de demostración.
 
+![Portada de TRAZA](docs/screenshots/home.jpg)
+
 > **Demo online:** [matt31101.github.io/traza-store](https://matt31101.github.io/traza-store/). El sitio corre como export estático en GitHub Pages y resuelve las integraciones en el navegador.
 >
 > **Modo demo.** El proyecto corre sin credenciales: el catálogo vive en `src/lib/data`, el carrito y los pedidos se guardan en `localStorage`, y los pagos, emails y el panel de administración están simulados. Todo lo que hay que reemplazar antes de salir a producción está listado en [Antes de publicar](#antes-de-publicar).
