@@ -1,0 +1,12 @@
+User-Agent: *
+Allow: /
+Disallow: /traza-store/admin
+Disallow: /traza-store/api/
+Disallow: /traza-store/carrito
+Disallow: /traza-store/checkout
+Disallow: /traza-store/cuenta
+Disallow: /traza-store/pedido
+Disallow: /traza-store/buscar
+
+Host: https://matt31101.github.io
+Sitemap: https://matt31101.github.io/traza-store/sitemap.xml
